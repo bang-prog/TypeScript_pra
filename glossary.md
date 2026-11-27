@@ -69,3 +69,11 @@
 | `async` / `await` | `async` 関数は必ず Promise を返す。`await` は中身が届くまで待つ(`async` の中でだけ使える)。Python の `async def` / `await` | 11 |
 | `Promise.all` | いくつかの Promise を同時に始めて、全部届くまで待つ。結果は配列。Python の `asyncio.gather` | 11 |
 | トランザクション | 中の読み書きを「全部やるか、全部やらないか」のひとまとまりにする。tyoubo では `db.transaction('rw', テーブル, async () => {...})` | 11 |
+| ジェネリクス(`<T>`) | 型を後から決める仕組み。`Promise<string>` の `< >` は型の引数。`function f<T>(x: T)` の T は呼ぶときに決まる | 12 |
+| `extends`(制約) | `<K extends SettingKey>` は「K は SettingKey のどれか」という制限 | 12 |
+| `keyof` | 項目名のどれか、という型。`keyof Settings` は `'taxRate' \| 'lastFloat' \| ...` | 12 |
+| `T[K]` | その項目の型。`Settings['taxRate']` は `number` | 12 |
+| `Record<K, V>` | K の全部をキーに持ち、値が V のオブジェクト。キーが足りないと型エラー | 12 |
+| `Partial<T>` / `Readonly<T>` | T の全部の項目を省略可能に / 書き換え禁止に | 12 |
+| `typeof`(型の中) | 値から型を取り出す。`(typeof XS)[number]` は配列の中身のどれか | 12 |
+| マップ型 | `{ [K in キー]: ... }` で、キーの1つ1つについて型を作る | 12 |
